@@ -1,0 +1,18 @@
+AS = nasm
+ASFLAGS = -f elf64
+LD = ld
+LDFLAGS = -m elf_x86_64
+
+SRCS = src/main.S src/crypto.S src/io.S src/random.S
+OBJS = $(SRCS:.S=.o)
+
+all: cryptotool
+
+%.o: %.S
+    $(AS) $(ASFLAGS) $< -o $@
+
+cryptotool: $(OBJS)
+    $(LD) $(LDFLAGS) $(OBJS) -o $@
+
+clean:
+    del /Q $(OBJS) cryptotool
